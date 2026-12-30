@@ -90,21 +90,20 @@ def profile(preview=False):
         url = w['links'][0][2] if w['links'] else (home+'#'+w['id'] if home else './projects/'+w['id']+'.md')
         if preview and not w['links']: url = '#'+w['id']
         text = w['short']
-        label = w['links'][0][0] if w['links'] else '项目介绍'
         if preview:
-            part = link(label,url) if url.startswith('https:') else '<a href="'+h(url)+'">项目介绍</a>'
-            rows.append('<tr><td><strong>'+h(text)+'</strong></td><td>'+h(w['summary'])+'</td><td>'+part+'</td></tr>')
+            part = link(h(text),url) if url.startswith('https:') else '<a href="'+h(url)+'">'+h(text)+'</a>'
+            rows.append('<tr><td><strong>'+part+'</strong></td><td>'+h(w['summary'])+'</td></tr>')
         else:
-            rows.append('| **'+text+'** | '+w['summary']+' | '+(md_link(label,url) if url else '大创项目')+' |')
-    tools = [(t[0],t[4]) for t in TOOLS[:3]]
+            rows.append('| **'+md_link(text,url)+'** | '+w['summary']+' |')
+    tools = [(t[0].removeprefix('SJTU '),t[4]) for t in TOOLS[:3]]
     links = [('论文 DOI',P['url']),('全部仓库',GH+'?tab=repositories')]
     if home:
         links.insert(0,('体验六盏灯',home))
     if preview:
         anchors = lambda pairs: '　·　'.join(link(h(name),url) if url.startswith('https:') else '<a href="#home">'+h(name)+'</a>' for name,url in pairs)
-        return (picture+'<p>'+h(D['intro'][0])+'</p><h3>精选项目</h3><div class="tablebox"><table><thead><tr><th>项目</th><th>我的工作</th><th>入口</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div><h3>常用工具</h3><p>'+anchors(tools)+'</p><p>'+anchors(links)+'</p>')
+        return (picture+'<p>'+h(D['intro'][0])+'</p><h3>精选项目</h3><div class="tablebox"><table><thead><tr><th>项目</th><th>我的工作</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table></div><h3>常用工具</h3><p>'+anchors(tools)+'</p><p>'+anchors(links)+'</p>')
     md = lambda pairs: ' · '.join(md_link(*pair) for pair in pairs)
-    return '\n\n'.join([picture,D['intro'][0],'### 精选项目','| 项目 | 我的工作 | 入口 |\n| :--- | :--- | :--- |\n'+'\n'.join(rows),'### 常用工具',md(tools),md(links)])+'\n'
+    return '\n\n'.join([picture,D['intro'][0],'### 精选项目','| 项目 | 我的工作 |\n| :--- | :--- |\n'+'\n'.join(rows),'### 常用工具',md(tools),md(links)])+'\n'
 
 def research():
     items=[]

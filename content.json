@@ -17,7 +17,7 @@
         "Neural Dynamics and Computational Mechanisms of Compression and Decompression in Working Memory"
       ],
       "short": "工作记忆",
-      "summary": "把一串位置记成起点、方向和步长，再从记忆里还原路线。",
+      "summary": "用循环神经网络记住起点、方向和步长，再逐个还原位置。",
       "body": [
         "谢洋老师团队的灵长类实验发现，前额叶神经元能用压缩的形式表征序列。我训练循环神经网络，把一串位置编码成起点、方向和步长，等一段时间后再逐个还原。",
         "Experiments in Yang Xie’s lab found evidence of compressed sequence representations in the primate prefrontal cortex. I train recurrent networks to encode a path as a starting point, direction and step size, then reconstruct it after a delay."
@@ -49,7 +49,7 @@
         "灵芝 CYP512 家族成员的共性与特性研究",
         "Shared and Distinct Properties of CYP512 Family Members in Ganoderma"
       ],
-      "short": "灵芝 CYP512 家族",
+      "short": "灵芝 CYP512",
       "summary": "比较三种酶中底物的朝向，寻找催化位置不同的线索。",
       "body": [
         "灵芝中几种近缘酶能在同一底物的不同位置引入氧化修饰。我在石婷老师指导下主持项目，负责计算分析。通过比较三种酶的分子动力学轨迹和序列差异，我筛选了可能影响底物朝向的候选位点，供后续实验验证。",

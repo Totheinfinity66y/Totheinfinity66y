@@ -39,3 +39,7 @@ print('Page structure and local links OK')
 assert readme.startswith('<div align="center">\n')
 assert readme.count('<source media=')==3 and '</picture>' in readme
 assert len(re.findall(r'!\[|<img ', readme))==1
+# The project name is also its link, keeping the native table narrow on phones.
+rows = [line for line in readme.splitlines() if line.startswith('| ')]
+assert len(rows) >= 3 and all(line.count('|') == 3 for line in rows)
+assert all('**[' in line and '](' in line for line in rows[2:])

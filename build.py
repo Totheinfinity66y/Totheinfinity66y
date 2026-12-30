@@ -82,6 +82,9 @@ def profile(preview=False):
 </picture>"""
     if home:
         picture = '<a href="'+h(home)+'">'+picture+'</a>'
+    if not preview:
+        # Keep every source and the linked image inside one raw HTML block in GFM.
+        picture = '<div align="center">\n'+picture+'\n</div>'
     rows = []
     for w in W:
         url = w['links'][0][2] if w['links'] else (home+'#'+w['id'] if home else './projects/'+w['id']+'.md')

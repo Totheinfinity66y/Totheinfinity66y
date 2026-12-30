@@ -35,3 +35,7 @@ assert not re.search(r'chatgpt\.site|file://|/mnt/|/workspace/|127\.0\.0\.1',pag
 for a in re.findall(r'\]\((\./[^)]+)\)',readme):
     assert (root/a).is_file(), a
 print('Page structure and local links OK')
+# Markdown may wrap inline HTML across source tags in separate paragraphs.
+assert readme.startswith('<div align="center">\n')
+assert readme.count('<source media=')==3 and '</picture>' in readme
+assert len(re.findall(r'!\[|<img ', readme))==1

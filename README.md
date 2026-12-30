@@ -1,9 +1,11 @@
+<div align="center">
 <a href="https://totheinfinity66y.github.io/Totheinfinity66y/"><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="./assets/profile-dark-compact.svg">
   <source media="(max-width: 600px) and (prefers-color-scheme: light)" srcset="./assets/profile-light-compact.svg">
   <source media="(prefers-color-scheme: dark)" srcset="./assets/profile-dark.svg">
   <img alt="郭佳熹 · Jiaxi Guo，上海交通大学。工作记忆、机器学习与科研工具。" src="./assets/profile-light.svg" width="100%">
 </picture></a>
+</div>
 
 我在上海交大读生物科学（强基计划），同时修读人工智能双学位。在谢洋老师组里，我用循环神经网络研究工作记忆。课余写点自己上课和做实验时用得上的工具。
 

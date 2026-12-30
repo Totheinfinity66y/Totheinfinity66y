@@ -95,7 +95,9 @@ def profile(preview=False):
             rows.append('<tr><td><strong>'+part+'</strong></td><td>'+h(w['summary'])+'</td></tr>')
         else:
             rows.append('| **'+md_link(text,url)+'** | '+w['summary']+' |')
-    tools = [(t[0].removeprefix('SJTU '),t[4]) for t in TOOLS[:3]]
+    # Use compact labels for the narrowest GitHub profile column.
+    labels = {"Canvas 作业助手": "Canvas 助手", "SJTU 课堂实录助手": "课堂实录", "SJTU HPC Agent": "HPC\u00a0Agent"}
+    tools = [(labels.get(t[0], t[0].removeprefix('SJTU ')), t[4]) for t in TOOLS[:3]]
     links = [('论文 DOI',P['url']),('全部仓库',GH+'?tab=repositories')]
     if home:
         links.insert(0,('体验六盏灯',home))

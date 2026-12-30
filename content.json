@@ -16,8 +16,8 @@
         "工作记忆压缩与解压缩的神经动力学模拟与计算机制解析",
         "Neural Dynamics and Computational Mechanisms of Compression and Decompression in Working Memory"
       ],
-      "short": "工作记忆",
-      "summary": "用循环神经网络记住起点、方向和步长，再逐个还原位置。",
+      "short": "LDS‑RNN",
+      "summary": "用循环神经网络模拟工作记忆，把位置序列压缩成起点、方向和步长，再逐个还原。",
       "body": [
         "谢洋老师团队的灵长类实验发现，前额叶神经元能用压缩的形式表征序列。我训练循环神经网络，把一串位置编码成起点、方向和步长，等一段时间后再逐个还原。",
         "Experiments in Yang Xie’s lab found evidence of compressed sequence representations in the primate prefrontal cortex. I train recurrent networks to encode a path as a starting point, direction and step size, then reconstruct it after a delay."
@@ -49,8 +49,8 @@
         "灵芝 CYP512 家族成员的共性与特性研究",
         "Shared and Distinct Properties of CYP512 Family Members in Ganoderma"
       ],
-      "short": "灵芝 CYP512",
-      "summary": "比较三种酶中底物的朝向，寻找催化位置不同的线索。",
+      "short": "CYP512",
+      "summary": "比较底物在三种灵芝酶中的朝向，寻找催化位置不同的线索。",
       "body": [
         "灵芝中几种近缘酶能在同一底物的不同位置引入氧化修饰。我在石婷老师指导下主持项目，负责计算分析。通过比较三种酶的分子动力学轨迹和序列差异，我筛选了可能影响底物朝向的候选位点，供后续实验验证。",
         "Related enzymes in Ganoderma can oxidize the same substrate at different sites. I led the project under Ting Shi’s supervision and carried out the computational analysis. I compared molecular dynamics trajectories and sequences across three enzymes to identify candidate residues that may affect substrate orientation."
@@ -67,8 +67,8 @@
         "多模态大模型微调与工业零件缺陷检测",
         "Fine-tuning a vision–language model for industrial defect detection"
       ],
-      "short": "MPDD 质检",
-      "summary": "微调 Qwen3-VL，检查哪些合格零件会被误报为缺陷件。",
+      "short": "MPDD",
+      "summary": "微调 Qwen3-VL 检测工业零件缺陷，分析哪些合格零件容易被误判。",
       "body": [
         "质检系统把合格零件判为缺陷件，会增加人工复检的工作量。我带领四人小组，负责基线评测和监督微调。在 291 张留出图像上，直接作答设置下的六类宏平均平衡准确率从 71.78% 提升至 93.98%。",
         "False alarms increase the manual inspection workload. I led a team of four and ran baseline evaluations and supervised fine-tuning. On 291 held-out images, macro-averaged balanced accuracy across six categories rose from 71.78% to 93.98% with direct answers."

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="326" viewBox="0 0 1000 326" role="img" aria-labelledby="tt dd">
+  <title id="tt">郭佳熹 · Jiaxi Guo</title>
+  <desc id="dd">上海交通大学。工作记忆任务示意，圆周六个位置中，按顺时针一格、两格、一格依次点亮四个位置。</desc>
+  <defs>
+    <clipPath id="paper"><rect width="1000" height="326" rx="19"/></clipPath>
+    <pattern id="squares" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="#334943" stroke-width="1.2" fill="none"/></pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="#F0F1E9" stroke-width="1.2"/></pattern>
+    <linearGradient id="wash"><stop stop-color="#112422" offset="0"/><stop stop-color="#112422" stop-opacity="0" offset="1"/></linearGradient>
+    <style>
+      .serif{font-family:Georgia,'Times New Roman','Liberation Serif',serif}
+      .sans{font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+      .h{opacity:.25}
+      @media (prefers-reduced-motion:no-preference){
+        .h{animation:blink 4.8s ease-out 1 both}
+        .b{animation-delay:.55s}.c{animation-delay:1.10s}.d{animation-delay:1.65s}
+        @keyframes blink{0%,100%{opacity:.25}5%,10%{opacity:.9}22%{opacity:.25}}
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#paper)">
+    <rect width="1000" height="326" fill="#112422"/>
+    <rect x="475" width="525" height="326" fill="url(#squares)"/>
+    <rect x="475" width="182" height="326" fill="url(#wash)"/>
+    <g class="sans" fill="#B4CAC0">
+      <path d="M52 50h28" stroke="#FF9371" stroke-width="3"/>
+      <text x="94" y="56" font-size="17" letter-spacing="2.5">SHANGHAI JIAO TONG UNIVERSITY</text>
+      <text x="49" y="155" class="serif" font-size="88" letter-spacing="-3" fill="#F0F1E9">Jiaxi Guo</text>
+      <text x="434" y="152" font-family="'Songti SC',SimSun,'Noto Serif CJK SC',serif" font-size="34" fill="#81D9B8" letter-spacing="4">郭佳熹</text>
+      <path d="M52 191H534" stroke="#334943" stroke-width="2"/>
+      <text x="52" y="239" font-size="25" fill="#F0F1E9" letter-spacing="1.2">工作记忆　·　机器学习　·　科研工具</text>
+      <text x="52" y="279" class="serif" font-size="22" font-style="italic">Biosciences &amp; Artificial Intelligence</text>
+    </g>
+    <g transform="translate(780 163)">
+      <circle r="178" fill="none" stroke="#81D9B8" opacity=".3"/>
+      <path d="M-177 0A177 177 0 0 1 0-177V-109A109 109 0 0 0-109 0Z" fill="url(#hatch)" opacity=".3"/>
+      <path d="M0-146A146 146 0 0 1 126.44-73L94.397-54.5A109 109 0 0 0 0-109Z" fill="#967340" opacity=".8"/>
+      <path d="M94.397-54.5A109 109 0 0 1 0 109Z" fill="#315E50"/>
+      <path d="M0 109A109 109 0 0 1-94.397 54.5L0 0Z" fill="#967340" opacity=".65"/>
+      <circle r="146" fill="none" stroke="#81D9B8" opacity=".65" stroke-width="1.1"/>
+      <circle r="109" fill="none" stroke="#B4CAC0" stroke-width="1.4"/>
+      <circle r="65" fill="none" stroke="#B4CAC0" stroke-dasharray="2 5" opacity=".6"/>
+      <path d="M-184 0H184M0-153V153" stroke="#B4CAC0" opacity=".32"/>
+      <path d="M134.00,0.00L146.00,0.00M140.46,12.29L145.44,12.72M138.86,24.48L143.78,25.35M136.20,36.49L141.03,37.79M132.50,48.22L137.20,49.93M127.79,59.59L132.32,61.70M116.05,67.00L126.44,73.00M115.50,80.87L119.60,83.74M108.01,90.63L111.84,93.85M99.70,99.70L103.24,103.24M90.63,108.01L93.85,111.84M80.87,115.50L83.74,119.60M67.00,116.05L73.00,126.44M59.59,127.79L61.70,132.32M48.22,132.50L49.93,137.20M36.49,136.20L37.79,141.03M24.48,138.86L25.35,143.78M12.29,140.46L12.72,145.44M0.00,134.00L0.00,146.00M-12.29,140.46L-12.72,145.44M-24.48,138.86L-25.35,143.78M-36.49,136.20L-37.79,141.03M-48.22,132.50L-49.93,137.20M-59.59,127.79L-61.70,132.32M-67.00,116.05L-73.00,126.44M-80.87,115.50L-83.74,119.60M-90.63,108.01L-93.85,111.84M-99.70,99.70L-103.24,103.24M-108.01,90.63L-111.84,93.85M-115.50,80.87L-119.60,83.74M-116.05,67.00L-126.44,73.00M-127.79,59.59L-132.32,61.70M-132.50,48.22L-137.20,49.93M-136.20,36.49L-141.03,37.79M-138.86,24.48L-143.78,25.35M-140.46,12.29L-145.44,12.72M-134.00,0.00L-146.00,0.00M-140.46,-12.29L-145.44,-12.72M-138.86,-24.48L-143.78,-25.35M-136.20,-36.49L-141.03,-37.79M-132.50,-48.22L-137.20,-49.93M-127.79,-59.59L-132.32,-61.70M-116.05,-67.00L-126.44,-73.00M-115.50,-80.87L-119.60,-83.74M-108.01,-90.63L-111.84,-93.85M-99.70,-99.70L-103.24,-103.24M-90.63,-108.01L-93.85,-111.84M-80.87,-115.50L-83.74,-119.60M-67.00,-116.05L-73.00,-126.44M-59.59,-127.79L-61.70,-132.32M-48.22,-132.50L-49.93,-137.20M-36.49,-136.20L-37.79,-141.03M-24.48,-138.86L-25.35,-143.78M-12.29,-140.46L-12.72,-145.44M-0.00,-134.00L-0.00,-146.00M12.29,-140.46L12.72,-145.44M24.48,-138.86L25.35,-143.78M36.49,-136.20L37.79,-141.03M48.22,-132.50L49.93,-137.20M59.59,-127.79L61.70,-132.32M67.00,-116.05L73.00,-126.44M80.87,-115.50L83.74,-119.60M90.63,-108.01L93.85,-111.84M99.70,-99.70L103.24,-103.24M108.01,-90.63L111.84,-93.85M115.50,-80.87L119.60,-83.74M116.05,-67.00L126.44,-73.00M127.79,-59.59L132.32,-61.70M132.50,-48.22L137.20,-49.93M136.20,-36.49L141.03,-37.79M138.86,-24.48L143.78,-25.35M140.46,-12.29L145.44,-12.72" fill="none" stroke="#B4CAC0" opacity=".8"/>
+      <path d="M0 -109 L94.397 -54.5 0 109 -94.397 54.5" stroke="#81D9B8" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="#81D9B8"><path d="M57 -76l-15 1 6 -11Z"/><path d="M41 40l1 -17 13 7Z"/><path d="M-56 77l15 -1 -6 11Z"/></g>
+      <g fill="#112422" stroke="#B4CAC0" stroke-width="2"><circle cx="94.397" cy="54.5" r="8"/><circle cx="-94.397" cy="-54.5" r="8"/></g>
+      <g fill="#81D9B8">
+        <circle class="h" fill="#FF9371" cy="-109" r="25"/>
+        <circle class="h b" cx="94.397" cy="-54.5" r="23"/>
+        <circle class="h c" cy="109" r="23"/>
+        <circle class="h d" cx="-94.397" cy="54.5" r="23"/>
+      </g>
+      <g stroke="#112422" stroke-width="3.5" fill="#81D9B8">
+        <circle cy="-109" r="14" fill="#FF9371"/><circle cx="94.397" cy="-54.5" r="12"/><circle cy="109" r="12"/><circle cx="-94.397" cy="54.5" r="12"/>
+      </g>
+      <circle r="4" fill="#F0F1E9"/>
+    </g>
+  </g>
+  <rect x=".6" y=".6" width="998.8" height="324.8" rx="19" stroke="#334943" fill="none" stroke-width="1.2"/>
+</svg>

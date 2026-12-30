@@ -1,0 +1,156 @@
+{
+  "account": "Totheinfinity66y",
+  "homepage": "https://totheinfinity66y.github.io/Totheinfinity66y/",
+  "intro": [
+    "我在上海交大读生物科学（强基计划），同时修读人工智能双学位。在谢洋老师组里，我用循环神经网络研究工作记忆。课余写点自己上课和做实验时用得上的工具。",
+    "I study biosciences and AI at Shanghai Jiao Tong University. In Yang Xie’s lab, I study working memory with recurrent neural networks. I also make tools I use in class and in the lab."
+  ],
+  "works": [
+    {
+      "id": "memory",
+      "type": [
+        "第五期溥渊未来学者计划",
+        "GIFT Future Scholar Program"
+      ],
+      "name": [
+        "工作记忆压缩与解压缩的神经动力学模拟与计算机制解析",
+        "Neural Dynamics and Computational Mechanisms of Compression and Decompression in Working Memory"
+      ],
+      "short": "工作记忆",
+      "summary": "把一串位置记成起点、方向和步长，再从记忆里还原路线。",
+      "body": [
+        "谢洋老师团队的灵长类实验发现，前额叶神经元能用压缩的形式表征序列。我训练循环神经网络，把一串位置编码成起点、方向和步长，等一段时间后再逐个还原。",
+        "Experiments in Yang Xie’s lab found evidence of compressed sequence representations in the primate prefrontal cortex. I train recurrent networks to encode a path as a starting point, direction and step size, then reconstruct it after a delay."
+      ],
+      "note": [
+        "有一组对照让我重新考虑了如何评价模型的泛化能力。循环层学过所有路线，训练读出层时才留出部分组合。固定循环层后，单是改变位置之间的参数共享方式，就改变了测试结果。",
+        "One comparison changed how I evaluate generalization. The recurrent core had seen every route. Only the readout was trained with combinations held out. With the core frozen, sharing readout parameters across positions changed the result."
+      ],
+      "links": [
+        [
+          "实验结果",
+          "Six-fold results",
+          "https://github.com/Totheinfinity66y/LDS-EImodel/blob/main/research/lds-rnn-v0.2.0/README.md#e5-compositional-holdout"
+        ],
+        [
+          "实验代码",
+          "Code",
+          "https://github.com/Totheinfinity66y/LDS-EImodel"
+        ]
+      ]
+    },
+    {
+      "id": "cyp",
+      "type": [
+        "大学生创新实践计划 · 项目负责人",
+        "Undergraduate Innovation Program · Project lead"
+      ],
+      "name": [
+        "灵芝 CYP512 家族成员的共性与特性研究",
+        "Shared and Distinct Properties of CYP512 Family Members in Ganoderma"
+      ],
+      "short": "灵芝 CYP512 家族",
+      "summary": "比较三种酶中底物的朝向，寻找催化位置不同的线索。",
+      "body": [
+        "灵芝中几种近缘酶能在同一底物的不同位置引入氧化修饰。我在石婷老师指导下主持项目，负责计算分析。通过比较三种酶的分子动力学轨迹和序列差异，我筛选了可能影响底物朝向的候选位点，供后续实验验证。",
+        "Related enzymes in Ganoderma can oxidize the same substrate at different sites. I led the project under Ting Shi’s supervision and carried out the computational analysis. I compared molecular dynamics trajectories and sequences across three enzymes to identify candidate residues that may affect substrate orientation."
+      ],
+      "links": []
+    },
+    {
+      "id": "mpdd",
+      "type": [
+        "人工智能基础 · 课程项目",
+        "Introduction to AI · Course project"
+      ],
+      "name": [
+        "多模态大模型微调与工业零件缺陷检测",
+        "Fine-tuning a vision–language model for industrial defect detection"
+      ],
+      "short": "MPDD 质检",
+      "summary": "微调 Qwen3-VL，检查哪些合格零件会被误报为缺陷件。",
+      "body": [
+        "质检系统把合格零件判为缺陷件，会增加人工复检的工作量。我带领四人小组，负责基线评测和监督微调。在 291 张留出图像上，直接作答设置下的六类宏平均平衡准确率从 71.78% 提升至 93.98%。",
+        "False alarms increase the manual inspection workload. I led a team of four and ran baseline evaluations and supervised fine-tuning. On 291 held-out images, macro-averaged balanced accuracy across six categories rose from 71.78% to 93.98% with direct answers."
+      ],
+      "links": [
+        [
+          "实验报告",
+          "Experiments",
+          "https://github.com/Totheinfinity66y/mpdd-qwen3vl-qc"
+        ],
+        [
+          "LoRA 权重",
+          "LoRA weights",
+          "https://github.com/Totheinfinity66y/mpdd-qwen3vl-qc/releases/tag/lora-v1.0"
+        ]
+      ]
+    }
+  ],
+  "other": [
+    [
+      "GraphPPI · 蛋白质互作预测",
+      "GraphPPI · Protein interaction prediction",
+      "https://github.com/Totheinfinity66y/GraphPPI_test"
+    ],
+    [
+      "生物统计方法 · 结肠癌生存分析",
+      "Biostatistics · Colon cancer survival analysis",
+      "https://github.com/Totheinfinity66y/Biostatistics-colon-survival"
+    ]
+  ],
+  "tools": [
+    [
+      "Canvas 作业助手",
+      "Canvas Assistant",
+      "按课程查看待交作业，下载课件与附件。",
+      "Track due assignments and download course materials.",
+      "https://github.com/Totheinfinity66y/canvas-assistant-UI/releases/tag/v2.1.1",
+      "Windows"
+    ],
+    [
+      "SJTU 课堂实录助手",
+      "SJTU Lecture Exporter",
+      "将获准访问的课堂转录按节保存为 Markdown。",
+      "Save authorized lecture transcripts as Markdown.",
+      "https://github.com/Totheinfinity66y/sjtu-lecture-exporter/releases/tag/v0.3.1",
+      "Chrome / Edge"
+    ],
+    [
+      "SJTU HPC Agent",
+      "SJTU HPC Agent",
+      "在交大 π 集群提交作业、记录运行结果。",
+      "Submit jobs to SJTU’s π cluster and log each run.",
+      "https://github.com/Totheinfinity66y/sjtu-hpc-agent-infra",
+      "Slurm"
+    ],
+    [
+      "照片调色工作台",
+      "Photo Color Desk",
+      "在本机批量调色，对照原图并压缩导出。",
+      "Batch-edit photos and compare the result to the original.",
+      "https://github.com/Totheinfinity66y/photo-color-desk/releases/tag/v1.1.0",
+      "Windows"
+    ],
+    [
+      "SJTU 学习智能体",
+      "SJTU Study Agent",
+      "整理课程资料、作业和实验绘图的常用流程。",
+      "Reusable workflows for coursework and lab figures.",
+      "https://github.com/Totheinfinity66y/sjtu-study-agent-infra",
+      "Agent"
+    ]
+  ],
+  "paper": {
+    "title": "Mechanistic insights into double-bond migration mediated by bifunctional dehydratases in ansamitocin biosynthesis",
+    "url": "https://doi.org/10.1039/D5CY01366F",
+    "authors": [
+      "Yingzhe Guo",
+      "Jiaxi Guo",
+      "Zeqian Du",
+      "Ting Shi"
+    ],
+    "journal": "Catalysis Science & Technology",
+    "citation": "2026, 16, 1951–1961"
+  }
+}

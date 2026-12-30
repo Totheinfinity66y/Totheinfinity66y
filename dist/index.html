@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="郭佳熹 · 上海交通大学。循环神经网络与工作记忆、计算生物学、机器学习实验和日常工具。">
+<title>郭佳熹 · Jiaxi Guo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23086b59'/%3E%3Cg fill='%23fcfcf9'%3E%3Ccircle cx='20' cy='7' r='4' fill='%23f29b71'/%3E%3Ccircle cx='31' cy='14' r='3'/%3E%3Ccircle cx='31' cy='26' r='3'/%3E%3Ccircle cx='20' cy='33' r='3'/%3E%3Ccircle cx='9' cy='26' r='3'/%3E%3Ccircle cx='9' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<style>:root{--bg:#fcfcf9;--paper:#f8f7f1;--ink:#142e2c;--sub:#425e58;--hair:#d5ded5;--pine:#086b59;--sun:#bd4926;--mint:#c1ddd2;--gold:#e8c98a;--link:#0969da;--ghbg:#fff;--ghink:#1f2328;--ghline:#d1d9e0;--row:#f6f8fa;color-scheme:light;--serif:Georgia,"Times New Roman","Songti SC",SimSun,"Noto Serif CJK SC",serif}
+html.dark{--bg:#0f1d1b;--paper:#112422;--ink:#f0f1e9;--sub:#b4cac0;--hair:#334943;--pine:#81d9b8;--sun:#ff9371;--mint:#315e50;--gold:#967340;--ghbg:#0d1117;--ghink:#e6edf3;--ghline:#3d444d;--row:#151b23;--link:#58a6ff;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:1rem}body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.75 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+[hidden],html[lang="zh-CN"] #site [lang="en"],html[lang="en"] #site [lang="zh-CN"]{display:none!important}
+button,a{color:inherit;font:inherit;touch-action:manipulation}a{color:var(--pine);text-underline-offset:.22em;text-decoration-thickness:1px}a:hover{color:var(--sun)}
+button{background:none;border:0;padding:0;cursor:pointer;min-height:44px}button:hover{color:var(--sun)}button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
+.wrap{width:min(90%,1100px);margin:auto}header,nav,.opts,.refs,.actions,footer,.modebar{display:flex;align-items:center}
+header{border-bottom:1px solid var(--hair);min-height:76px;gap:30px}header a{text-decoration:none;color:var(--ink)}.wordmark,footer span:first-child{font-family:var(--serif);font-size:1.65rem;font-weight:600;letter-spacing:-.04em}
+nav{margin-left:auto;gap:27px}nav a{min-height:44px;display:flex;align-items:center}.opts{border-left:1px solid var(--hair);gap:4px;padding-left:16px}.opts button{min-width:45px}
+#home{display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center;padding:48px 0}
+.kicker{font-size:.86rem;color:var(--sub);letter-spacing:.13em;font-weight:500;display:flex;align-items:center;gap:12px}
+.kicker:before{content:"";width:30px;height:3px;background:var(--sun)}
+h1,h2,h3,p,figure,blockquote{margin:0}h1{font:500 clamp(3.1rem,5.9vw,5.2rem)/1.2 var(--serif);letter-spacing:-.04em;margin:16px 0 11px}
+.affil{font-weight:500;color:var(--pine);margin:0 0 20px}.intro p{font-size:1.075rem;line-height:1.86}
+p{color:var(--sub);margin:12px 0}blockquote{font:500 1.2rem/1.68 var(--serif);color:var(--pine);padding-left:18px;border-left:3px solid var(--sun);margin:14px 0}
+.refs{gap:10px 25px;flex-wrap:wrap;margin-top:16px}.refs a{font-weight:500}
+#demo{padding:16px 12px 18px;border-radius:16px;position:relative;text-align:center;isolation:isolate;background:var(--paper);border:1px solid var(--hair)}
+#demo:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(to right,var(--hair) 1px,transparent 1px),linear-gradient(to bottom,var(--hair) 1px,transparent 1px);background-position:center center;background-size:22px 22px;opacity:.52;mask-image:linear-gradient(transparent 2%,black 35%,black 65%,transparent 88%)}
+figcaption{color:var(--sub);letter-spacing:.06em}#dial{position:relative;width:min(98%,330px);margin:7px auto;aspect-ratio:1;color:var(--sub)}
+#dial svg{display:block;width:100%;height:100%}.light{position:absolute;transform:translate(-50%,-50%);height:46px;width:46px;display:grid;place-items:center;cursor:pointer;border-radius:50%;font-size:1rem;font-variant-numeric:tabular-nums}
+.light:disabled{cursor:default;color:var(--sub);opacity:1;-webkit-text-fill-color:currentColor}.light span{font-weight:600;background:var(--paper);border:1px solid var(--sub);border-radius:50%;width:33px;height:33px;display:grid;place-items:center}
+.light.on span,.light:enabled:hover span{background:var(--pine);color:var(--bg);border-color:var(--pine);box-shadow:0 0 0 6px color-mix(in srgb,var(--pine) 21%,transparent)}
+.light.first span{background:var(--sun);border-color:var(--sun);box-shadow:0 0 0 7px color-mix(in srgb,var(--sun) 26%,transparent)}#dial[data-phase=watch] .light.on span{transform:scale(1.22)}
+#status{font-size:1rem;min-height:2.1em;font-variant-numeric:tabular-nums;font-weight:500}.actions{justify-content:center;gap:16px;margin-top:6px;flex-wrap:wrap}
+.actions button{padding:6px 17px;border-radius:7px;background:var(--bg);border:1px solid var(--hair)}.actions #play{background:var(--ink);color:var(--bg);border-color:var(--ink)}.actions #play:enabled:hover{background:var(--pine)}.actions button:disabled{opacity:.64;cursor:default}
+.section{border-top:1px solid var(--hair);padding:34px 0 46px}h2{font:500 clamp(1.9rem,3vw,2.55rem)/1.35 var(--serif);margin:0 0 26px}
+h3{font-size:1.29rem;line-height:1.52;font-weight:600;text-wrap:pretty}article{display:grid;grid-template-columns:24% 1fr;gap:4%;padding:29px 0}
+article+article,.tool+.tool{border-top:1px solid var(--hair)}article:first-of-type{padding-top:2px}.meta{color:var(--pine);font-weight:500}.extra{margin:0;padding:18px 0 0;border-top:1px solid var(--hair)}
+.e5{background:var(--paper);padding:18px 24px;border-radius:8px;margin:18px 0}.condition{color:var(--sub);margin-bottom:10px}
+.result{display:grid;grid-template-columns:34% 1fr 98px;align-items:center;gap:9px;margin-top:7px}.tiles{display:flex;gap:4px}.tiles i{background:var(--hair);height:13px;flex:1}.tiles.full i{background:var(--pine)}.result strong{text-align:right;font-variant-numeric:tabular-nums}
+#paper h3{max-width:850px}#paper h3 a{color:inherit;text-decoration:none}#paper h3 a:hover{text-decoration:underline}
+.tool{display:grid;grid-template-columns:27% 1fr auto;gap:18px;align-items:center;padding:18px 0;text-decoration:none}.tool>span{color:var(--sub)}.tool small{font-size:.96rem;color:var(--sub)}
+footer{padding:24px 0;border-top:1px solid var(--hair);gap:20px}footer>span:first-child{font-size:1.25rem;margin-right:auto}
+.modebar{width:min(96%,960px);margin:12px auto 18px;justify-content:space-between;gap:5px;flex-wrap:wrap}.modebar div{display:flex;gap:4px}.modebar button{padding:5px 14px;border-radius:9px}.modebar button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+#readme{margin:0 auto 24px;width:min(96%,920px);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans CJK SC",Arial,sans-serif;line-height:1.55;color:var(--ghink);background:var(--ghbg);border:1px solid var(--ghline);border-radius:9px;padding:20px 30px}
+.filetitle{font:500 .93rem/1.6 Consolas,monospace;margin-bottom:20px;overflow-wrap:anywhere}.filetitle span{opacity:.58}
+.cover{display:block;width:100%;height:auto}#readme h3{font-size:1.26rem;margin:22px 0 12px}#readme p{color:inherit;margin:14px 0}#readme a{color:var(--link);text-decoration:none}#readme a:hover{text-decoration:underline}
+#readme table{width:100%;border-collapse:collapse;font-size:1rem}#readme th,#readme td{border:1px solid var(--ghline);text-align:left;padding:7px 13px}#readme tr:nth-child(even){background:var(--row)}#readme td:last-child{white-space:nowrap}
+@media(max-width:950px){#home{gap:3%;grid-template-columns:1.15fr 1fr}.intro p{font-size:1.015rem}.kicker{letter-spacing:.085em}.tool{grid-template-columns:30% 1fr auto}}
+@media(max-width:760px){#home{display:flex;flex-direction:column;gap:28px;padding:30px 0}#demo{width:min(100%,485px)}#dial{width:min(97%,294px)}header{gap:12px}nav{gap:14px}.opts{padding-left:6px}article{grid-template-columns:1fr;gap:10px}.tool{grid-template-columns:1fr auto;gap:5px}.tool>span{grid-column:1/-1;grid-row:2}.tool small{grid-row:1;grid-column:2}.section{padding:26px 0}.result{grid-template-columns:36% 1fr 92px}.wordmark{font-size:1.35rem}#readme{padding:18px}}
+@media(max-width:590px){header{flex-wrap:wrap;padding-top:10px;gap:0;justify-content:space-between}nav{order:3;width:100%;margin:0;gap:27px}nav a{font-size:1rem}.opts{border:0}.kicker{font-size:.76rem;letter-spacing:.07em;gap:8px}.kicker:before{width:15px}.intro p{line-height:1.8}h1{font-size:3rem}.e5{padding:14px}.result{grid-template-columns:1fr auto;gap:3px;margin-top:16px}.tiles{grid-row:2;grid-column:1/-1}.tiles i{height:9px}.result strong{grid-row:1;grid-column:2}.actions{gap:8px}.actions button,.modebar button{padding:6px 10px}#readme{padding:13px}.filetitle{font-size:.82rem}#readme th,#readme td{padding:5px 6px;font-size:.92rem}#readme th:nth-child(1){width:26%}#readme th:last-child{width:5em}#readme p{overflow-wrap:anywhere}footer{flex-wrap:wrap;gap:6px 15px}footer span:first-child{font-size:1rem}#demo{padding:12px 8px}.tool b{font-size:1rem}.tool small{font-size:.86rem}.refs{gap:9px 18px}}
+
+@media(max-width:600px){.affil,blockquote{text-wrap:balance}#readme p{line-height:1.7}#readme p a{display:inline-block}#readme td:first-child{word-break:normal}.intro p{text-wrap:pretty}.actions button{padding:6px 10px}}
+#status{text-wrap:balance}
+.degree{white-space:nowrap}
+@media(hover:none){.light:enabled:hover:not(.on) span{background:var(--paper);color:var(--sub);box-shadow:none;border-color:var(--sub)}}
+@media(max-width:400px){.affil{font-size:.97rem}.kicker{letter-spacing:.055em}.actions{row-gap:5px}}
+</style>
+</head>
+<body>
+
+<div id="site" >
+<header class="wrap">
+  <a class="wordmark" href="#home">Jiaxi Guo</a>
+  <nav>
+    <a href="#research"><span lang="zh-CN">研究与实践</span><span lang="en">Research</span></a>
+    <a href="#paper"><span lang="zh-CN">论文</span><span lang="en">Paper</span></a>
+    <a href="#tools"><span lang="zh-CN">工具箱</span><span lang="en">Tools</span></a>
+  </nav>
+  <div class="opts"><button id="lang" aria-label="Switch to English">EN</button><button class="tone">深色</button></div>
+</header>
+<main class="wrap">
+  <section id="home">
+    <div class="intro">
+      <div class="kicker">SHANGHAI JIAO TONG UNIVERSITY</div>
+      <h1><span lang="zh-CN">郭佳熹</span><span lang="en">Jiaxi Guo</span></h1>
+      <div class="affil"><span lang="zh-CN">上海交通大学 · <span class="degree">生物科学（强基计划）</span><wbr>与<span class="degree">人工智能双学位</span></span><span lang="en">Biosciences &amp; Artificial Intelligence</span></div>
+      <p lang="zh-CN">六盏灯，依次亮起四盏。有人记下四个位置，我更喜欢记成一句话。</p>
+      <p lang="en">Four of six lights flash in sequence. I find it easier to remember a short rule than four separate positions.</p>
+      <blockquote lang="zh-CN">从最上面出发，顺时针走一格、两格，再走一格。</blockquote>
+      <blockquote lang="en">Start at the top. Go clockwise one step, then two, then one.</blockquote>
+      <p lang="zh-CN">我在谢洋老师组里训练循环神经网络，研究一串位置怎样被记成规则，又怎样在等待之后逐个还原。课余我也写一些自己上课和做实验时用得上的工具。</p>
+      <p lang="en">In Yang Xie’s lab, I train recurrent neural networks to compress a sequence into a rule and reconstruct it after a delay. I also build tools for my coursework and experiments.</p>
+      <div class="refs"><a href="#memory"><span lang="zh-CN">读出实验</span><span lang="en">Readout experiment</span></a><a href="https://github.com/Totheinfinity66y" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#tools"><span lang="zh-CN">下载工具</span><span lang="en">Get tools</span></a></div>
+    </div>
+    <figure id="demo">
+      <figcaption><span lang="zh-CN">工作记忆任务示意</span><span lang="en">Working memory task</span></figcaption>
+      <div id="dial" role="group" aria-label="六盏灯">
+        <svg viewBox="-165 -165 330 330" aria-hidden="true" focusable="false">
+        <defs><pattern id="hatching" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="currentColor" opacity=".38"/></pattern></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1" opacity=".42">
+         <circle r="154"/><circle r="115"/><circle r="68" stroke-dasharray="2 5"/><path d="M-160 0H160M0-160V160"/><path id="ticks"/>
+        </g>
+        <path d="M-154 0A154 154 0 0 1 0-154V-115A115 115 0 0 0-115 0Z" fill="url(#hatching)"/>
+        <g id="wash">
+          <path d="M0-154A154 154 0 0 1 133.37-77L99.59-57.5A115 115 0 0 0 0-115Z" fill="var(--gold)"/>
+          <path d="M99.59-57.5A115 115 0 0 1 0 115Z" fill="var(--mint)"/>
+          <path d="M0 115A115 115 0 0 1-99.59 57.5L0 0Z" fill="var(--gold)"/>
+        </g>
+        <polyline id="trail" points="0,-115 99.59,-57.5 0,115 -99.59,57.5" fill="none" stroke="var(--pine)" stroke-width="4" stroke-linejoin="round"/>
+        <circle r="3" fill="currentColor"/>
+        </svg>
+        <div id="lights"></div>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <div class="actions"><button id="play" type="button"></button><button id="again" type="button"></button></div>
+    </figure>
+  </section>
+  <section id="research" class="section">
+    <h2><span lang="zh-CN">研究与实践</span><span lang="en">Research &amp; projects</span></h2>
+    <article id="memory"><div class="meta"><span lang="zh-CN">第五期溥渊未来学者计划</span><span lang="en">GIFT Future Scholar Program</span></div><div><h3><span lang="zh-CN">工作记忆压缩与解压缩的神经动力学模拟与计算机制解析</span><span lang="en">Neural Dynamics and Computational Mechanisms of Compression and Decompression in Working Memory</span></h3><p><span lang="zh-CN">谢洋老师团队的灵长类实验发现，前额叶神经元能用压缩的形式表征序列。我训练循环神经网络，把一串位置编码成起点、方向和步长，等一段时间后再逐个还原。</span><span lang="en">Experiments in Yang Xie’s lab found evidence of compressed sequence representations in the primate prefrontal cortex. I train recurrent networks to encode a path as a starting point, direction and step size, then reconstruct it after a delay.</span></p><p><span lang="zh-CN">有一组对照让我重新考虑了如何评价模型的泛化能力。循环层学过所有路线，训练读出层时才留出部分组合。固定循环层后，单是改变位置之间的参数共享方式，就改变了测试结果。</span><span lang="en">One comparison changed how I evaluate generalization. The recurrent core had seen every route. Only the readout was trained with combinations held out. With the core frozen, sharing readout parameters across positions changed the result.</span></p><div class="e5"><div class="condition"><span lang="zh-CN">读出层留出组合 · 六折完整还原次数</span><span lang="en">Exact reconstructions on combinations held out from the readout · Six folds</span></div><div class="result"><span lang="zh-CN">普通读出</span><span lang="en">Ordinary readout</span><span class="tiles " aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>0 / 120</strong></div><div class="result"><span lang="zh-CN">位置参数共享</span><span lang="en">Tied position readout</span><span class="tiles full" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span><strong>120 / 120</strong></div></div><div class="refs"><a href="https://github.com/Totheinfinity66y/LDS-EImodel/blob/main/research/lds-rnn-v0.2.0/README.md#e5-compositional-holdout" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">实验结果</span><span lang="en">Six-fold results</span></a><a href="https://github.com/Totheinfinity66y/LDS-EImodel" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">实验代码</span><span lang="en">Code</span></a></div></div></article><article id="cyp"><div class="meta"><span lang="zh-CN">大学生创新实践计划 · 项目负责人</span><span lang="en">Undergraduate Innovation Program · Project lead</span></div><div><h3><span lang="zh-CN">灵芝 CYP512 家族成员的共性与特性研究</span><span lang="en">Shared and Distinct Properties of CYP512 Family Members in Ganoderma</span></h3><p><span lang="zh-CN">灵芝中几种近缘酶能在同一底物的不同位置引入氧化修饰。我在石婷老师指导下主持项目，负责计算分析。通过比较三种酶的分子动力学轨迹和序列差异，我筛选了可能影响底物朝向的候选位点，供后续实验验证。</span><span lang="en">Related enzymes in Ganoderma can oxidize the same substrate at different sites. I led the project under Ting Shi’s supervision and carried out the computational analysis. I compared molecular dynamics trajectories and sequences across three enzymes to identify candidate residues that may affect substrate orientation.</span></p></div></article><article id="mpdd"><div class="meta"><span lang="zh-CN">人工智能基础 · 课程项目</span><span lang="en">Introduction to AI · Course project</span></div><div><h3><span lang="zh-CN">多模态大模型微调与工业零件缺陷检测</span><span lang="en">Fine-tuning a vision–language model for industrial defect detection</span></h3><p><span lang="zh-CN">质检系统把合格零件判为缺陷件，会增加人工复检的工作量。我带领四人小组，负责基线评测和监督微调。在 291 张留出图像上，直接作答设置下的六类宏平均平衡准确率从 71.78% 提升至 93.98%。</span><span lang="en">False alarms increase the manual inspection workload. I led a team of four and ran baseline evaluations and supervised fine-tuning. On 291 held-out images, macro-averaged balanced accuracy across six categories rose from 71.78% to 93.98% with direct answers.</span></p><div class="refs"><a href="https://github.com/Totheinfinity66y/mpdd-qwen3vl-qc" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">实验报告</span><span lang="en">Experiments</span></a><a href="https://github.com/Totheinfinity66y/mpdd-qwen3vl-qc/releases/tag/lora-v1.0" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">LoRA 权重</span><span lang="en">LoRA weights</span></a></div></div></article>
+    <div class="refs extra"><a href="https://github.com/Totheinfinity66y/GraphPPI_test" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">GraphPPI · 蛋白质互作预测</span><span lang="en">GraphPPI · Protein interaction prediction</span></a><a href="https://github.com/Totheinfinity66y/Biostatistics-colon-survival" target="_blank" rel="noopener noreferrer"><span lang="zh-CN">生物统计方法 · 结肠癌生存分析</span><span lang="en">Biostatistics · Colon cancer survival analysis</span></a></div>
+  </section>
+  <section class="section" id="paper">
+    <h2><span lang="zh-CN">论文</span><span lang="en">Publication</span></h2>
+    <h3><a href="https://doi.org/10.1039/D5CY01366F" target="_blank" rel="noopener noreferrer">Mechanistic insights into double-bond migration mediated by bifunctional dehydratases in ansamitocin biosynthesis</a></h3><p>Yingzhe Guo, <strong>Jiaxi Guo</strong>, Zeqian Du, Ting Shi<br><em>Catalysis Science &amp; Technology</em> · 2026, 16, 1951–1961</p>
+  </section>
+  <section class="section" id="tools">
+    <h2><span lang="zh-CN">工具箱</span><span lang="en">Toolbox</span></h2>
+    <a class="tool" href="https://github.com/Totheinfinity66y/canvas-assistant-UI/releases/tag/v2.1.1" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">Canvas 作业助手</span><span lang="en">Canvas Assistant</span></b><span><span lang="zh-CN">按课程查看待交作业，下载课件与附件。</span><span lang="en">Track due assignments and download course materials.</span></span><small>Windows</small></a><a class="tool" href="https://github.com/Totheinfinity66y/sjtu-lecture-exporter/releases/tag/v0.3.1" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">SJTU 课堂实录助手</span><span lang="en">SJTU Lecture Exporter</span></b><span><span lang="zh-CN">将获准访问的课堂转录按节保存为 Markdown。</span><span lang="en">Save authorized lecture transcripts as Markdown.</span></span><small>Chrome / Edge</small></a><a class="tool" href="https://github.com/Totheinfinity66y/sjtu-hpc-agent-infra" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">SJTU HPC Agent</span><span lang="en">SJTU HPC Agent</span></b><span><span lang="zh-CN">在交大 π 集群提交作业、记录运行结果。</span><span lang="en">Submit jobs to SJTU’s π cluster and log each run.</span></span><small>Slurm</small></a><a class="tool" href="https://github.com/Totheinfinity66y/photo-color-desk/releases/tag/v1.1.0" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">照片调色工作台</span><span lang="en">Photo Color Desk</span></b><span><span lang="zh-CN">在本机批量调色，对照原图并压缩导出。</span><span lang="en">Batch-edit photos and compare the result to the original.</span></span><small>Windows</small></a><a class="tool" href="https://github.com/Totheinfinity66y/sjtu-study-agent-infra" target="_blank" rel="noopener noreferrer"><b><span lang="zh-CN">SJTU 学习智能体</span><span lang="en">SJTU Study Agent</span></b><span><span lang="zh-CN">整理课程资料、作业和实验绘图的常用流程。</span><span lang="en">Reusable workflows for coursework and lab figures.</span></span><small>Agent</small></a>
+  </section>
+</main>
+<footer class="wrap"><span>Jiaxi Guo</span><a href="https://github.com/Totheinfinity66y" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#home"><span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span></a></footer>
+</div>
+<script>(() => {
+  'use strict';
+  const $ = id => document.getElementById(id);
+  const root = document.documentElement;
+  const preview = $('preview');
+  const cover = document.querySelector('.cover');
+  const lightImage = cover && cover.src;
+  let english = false, dark = matchMedia('(prefers-color-scheme: dark)').matches;
+  const pick = (zh, en) => english ? en : zh;
+
+  const compact = matchMedia('(max-width: 600px)');
+  function setBanner() {
+    if(cover) cover.src=compact.matches?(dark?cover.dataset.mobileDark:cover.dataset.mobile):(dark?cover.dataset.dark:lightImage);
+  }
+  if(cover) compact.addEventListener('change',setBanner);
+  function theme() {
+    root.classList.toggle('dark',dark);
+    for (const b of document.querySelectorAll('.tone')) {
+      b.textContent = b.closest('#preview') ? (dark?'浅色':'深色') : dark?pick('浅色','Light'):pick('深色','Dark');
+      b.setAttribute('aria-label', b.textContent + (b.closest('#preview') ? '模式' : pick('模式',' theme')));
+    }
+    setBanner();
+  }
+  document.querySelectorAll('.tone').forEach(b=>b.onclick=()=>{dark=!dark;theme()});
+  theme();
+
+  const ring = $('dial');
+  const lights = [];
+  const xy = (i,r) => [r*Math.sin(i*Math.PI/3), -r*Math.cos(i*Math.PI/3)];
+  const path = a => a.map(i=>xy(i,115).join(',')).join(' ');
+  let ticks = '';
+  for(let i=0;i<72;i++){
+    ticks += 'M'+ xy(i/12, i%6 === 0 ? 143:149).join(',')+'L'+xy(i/12,154).join(',');
+  }
+  $('ticks').setAttribute('d',ticks);
+
+  // The four-point task has six starts, two directions and two middle step sizes.
+  // This is a stimulus demonstration, never an inference made by a trained model.
+  const routes = [];
+  for(let s=0;s<6;s++) for(const d of [1,-1]) for(const m of [2,1]) {
+    routes.push([0,1,1+m,2+m].map(n=>(s+n*d+6)%6));
+  }
+  const fmt = a => a.map(x=>x+1).join(' · ');
+  let round = 0, phase = 'example', response = [], active = -1, timers = [];
+  function stop(){timers.forEach(clearTimeout);timers=[]}
+  function example(){stop();phase='example';active=-1;response=[];round=0;draw()}
+  function play(test,replay=false){
+    stop(); response=[];active=-1;
+    if (!replay) round = test ? (round+1+Math.floor(Math.random()*(routes.length-1)))%routes.length : 0;
+    phase='watch'; draw();
+    const later = (ms,fn) => timers.push(setTimeout(fn,ms));
+    routes[round].forEach((x,i)=>{
+      later(350+650*i,()=>{active=x;draw()});
+      later(850+650*i,()=>{active=-1;draw()});
+    });
+    later(2900,()=>{phase='wait';draw()});
+    later(3780,()=>{
+      phase=test?'answer':'example';draw();
+    });
+  }
+  function draw(){
+    const seq=routes[round], done=phase==='done', base=phase==='example';
+    const answering=phase==='answer', waiting=phase==='watch'||phase==='wait';
+    const visible=done||base ? seq:answering?response:active===-1?[]:[active];
+    ring.dataset.phase = phase;
+    ring.setAttribute('aria-label',pick('圆周六个位置，顶部为 1，按顺时针编号','Six positions numbered clockwise from the top'));
+    $('wash').style.display=base?'':'none';
+    $('trail').setAttribute('points',path(visible));
+    lights.forEach((b,i)=>{
+      const on=visible.includes(i);
+      b.disabled=!answering;
+      b.classList.toggle('on',on);
+      b.classList.toggle('first',on && !waiting && i===visible[0]);
+      b.setAttribute('aria-label',pick('位置 ','Position ')+(i+1)+(on?pick('，点亮',', lit'):''));
+    });
+    const status=$('status');
+    if(base) status.textContent=pick('点亮顺序　','Path　')+fmt(seq);
+    else if(phase==='watch') status.textContent=pick('记住四次闪光','Remember the four flashes');
+    else if(phase==='wait') status.textContent=pick('稍等一下…','Wait a moment…');
+    else if(answering) status.textContent=pick('按顺序点灯　','Tap in order　')+response.length+' / 4'+(response.length?'　'+fmt(response):'');
+    else if(response.every((v,i)=>v===seq[i])) status.textContent=pick('完全正确！　','Correct!　')+fmt(seq);
+    else status.textContent=pick('原路径 ','Original ')+fmt(seq)+pick('　你点了 ','　Yours ')+fmt(response);
+    $('play').disabled=waiting;
+    $('play').textContent=done ? pick('再试一次','Try again'):answering?pick('重看这次','Replay'):pick('试着记一次','Try a route');
+    $('again').textContent=base?pick('播放示例','Play example'):pick('返回示例','Back to example');
+  }
+  for(let i=0;i<6;i++){
+    const b=document.createElement('button'), [x,y]=xy(i,115);
+    b.type='button';b.className='light';b.style.left=(50+x/3.3)+'%';b.style.top=(50+y/3.3)+'%';
+    const num=document.createElement('span');num.textContent=i+1;b.append(num);
+    b.onclick=()=>{if(phase!=='answer')return;response.push(i);if(response.length===4)phase='done';draw()};
+    lights.push(b);$('lights').append(b);
+  }
+  $('play').onclick=()=>play(true,phase==='answer');
+  $('again').onclick=()=>phase==='example'?play(false):example();
+  $('lang').onclick=()=>{
+    english=!english; root.lang=english?'en':'zh-CN';
+    $('lang').textContent=pick('EN','中文');
+    $('lang').setAttribute('aria-label',pick('Switch to English','切换至中文'));
+    theme();draw();
+  };
+  draw();
+
+  if(preview) {
+    function view(mode,anchor){
+      if(mode==='gh') example();
+      preview.querySelector('.tone').hidden=mode==='web';
+      $('site').hidden=mode!=='web';$('readme').hidden=mode!=='gh';
+      document.querySelectorAll('[data-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.view===mode)));
+      if(anchor && $(anchor)) $(anchor).scrollIntoView();
+      else window.scrollTo(0,0);
+    }
+    document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>view(b.dataset.view));
+    document.querySelectorAll('#readme a[href^="#"]').forEach(a=>a.onclick=e=>{
+      e.preventDefault();view('web',a.hash==='#home'?null:a.hash.slice(1));
+    });
+    if(location.hash && $(location.hash.slice(1))) view('web',location.hash.slice(1));
+  }
+})();
+</script>
+</body>
+</html>

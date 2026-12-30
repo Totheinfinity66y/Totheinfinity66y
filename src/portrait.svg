@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="326" viewBox="0 0 1000 326" role="img" aria-labelledby="tt dd">
+  <title id="tt">郭佳熹 · Jiaxi Guo</title>
+  <desc id="dd">上海交通大学。工作记忆任务示意，圆周六个位置中，按顺时针一格、两格、一格依次点亮四个位置。</desc>
+  <defs>
+    <clipPath id="paper"><rect width="1000" height="326" rx="19"/></clipPath>
+    <pattern id="squares" width="25" height="25" patternUnits="userSpaceOnUse"><path d="M25 0H0V25" stroke="@GRID@" stroke-width="1.2" fill="none"/></pattern>
+    <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="@INK@" stroke-width="1.2"/></pattern>
+    <linearGradient id="wash"><stop stop-color="@BG@" offset="0"/><stop stop-color="@BG@" stop-opacity="0" offset="1"/></linearGradient>
+    <style>
+      .serif{font-family:Georgia,'Times New Roman','Liberation Serif',serif}
+      .sans{font-family:'Helvetica Neue',Arial,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif}
+      .h{opacity:.25}
+      @media (prefers-reduced-motion:no-preference){
+        .h{animation:blink 4.8s ease-out 1 both}
+        .b{animation-delay:.55s}.c{animation-delay:1.10s}.d{animation-delay:1.65s}
+        @keyframes blink{0%,100%{opacity:.25}5%,10%{opacity:.9}22%{opacity:.25}}
+      }
+    </style>
+  </defs>
+  <g clip-path="url(#paper)">
+    <rect width="1000" height="326" fill="@BG@"/>
+    <rect x="475" width="525" height="326" fill="url(#squares)"/>
+    <rect x="475" width="182" height="326" fill="url(#wash)"/>
+    <g class="sans" fill="@MUTED@">
+      <path d="M52 50h28" stroke="@ACCENT@" stroke-width="3"/>
+      <text x="94" y="56" font-size="17" letter-spacing="2.5">SHANGHAI JIAO TONG UNIVERSITY</text>
+      <text x="49" y="155" class="serif" font-size="88" letter-spacing="-3" fill="@INK@">Jiaxi Guo</text>
+      <text x="434" y="152" font-family="'Songti SC',SimSun,'Noto Serif CJK SC',serif" font-size="34" fill="@PINE@" letter-spacing="4">郭佳熹</text>
+      <path d="M52 191H534" stroke="@GRID@" stroke-width="2"/>
+      <text x="52" y="239" font-size="25" fill="@INK@" letter-spacing="1.2">工作记忆　·　机器学习　·　科研工具</text>
+      <text x="52" y="279" class="serif" font-size="22" font-style="italic">Biosciences &amp; Artificial Intelligence</text>
+    </g>
+    <g transform="translate(780 163)">
+      <circle r="178" fill="none" stroke="@PINE@" opacity=".3"/>
+      <path d="M-177 0A177 177 0 0 1 0-177V-109A109 109 0 0 0-109 0Z" fill="url(#hatch)" opacity=".3"/>
+      <path d="M0-146A146 146 0 0 1 126.44-73L94.397-54.5A109 109 0 0 0 0-109Z" fill="@GOLD@" opacity=".8"/>
+      <path d="M94.397-54.5A109 109 0 0 1 0 109Z" fill="@PALE@"/>
+      <path d="M0 109A109 109 0 0 1-94.397 54.5L0 0Z" fill="@GOLD@" opacity=".65"/>
+      <circle r="146" fill="none" stroke="@PINE@" opacity=".65" stroke-width="1.1"/>
+      <circle r="109" fill="none" stroke="@MUTED@" stroke-width="1.4"/>
+      <circle r="65" fill="none" stroke="@MUTED@" stroke-dasharray="2 5" opacity=".6"/>
+      <path d="M-184 0H184M0-153V153" stroke="@MUTED@" opacity=".32"/>
+      <path d="@TICKS@" fill="none" stroke="@MUTED@" opacity=".8"/>
+      <path d="M0 -109 L94.397 -54.5 0 109 -94.397 54.5" stroke="@PINE@" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+      <g fill="@PINE@"><path d="M57 -76l-15 1 6 -11Z"/><path d="M41 40l1 -17 13 7Z"/><path d="M-56 77l15 -1 -6 11Z"/></g>
+      <g fill="@BG@" stroke="@MUTED@" stroke-width="2"><circle cx="94.397" cy="54.5" r="8"/><circle cx="-94.397" cy="-54.5" r="8"/></g>
+      <g fill="@PINE@">
+        <circle class="h" fill="@ACCENT@" cy="-109" r="25"/>
+        <circle class="h b" cx="94.397" cy="-54.5" r="23"/>
+        <circle class="h c" cy="109" r="23"/>
+        <circle class="h d" cx="-94.397" cy="54.5" r="23"/>
+      </g>
+      <g stroke="@BG@" stroke-width="3.5" fill="@PINE@">
+        <circle cy="-109" r="14" fill="@ACCENT@"/><circle cx="94.397" cy="-54.5" r="12"/><circle cy="109" r="12"/><circle cx="-94.397" cy="54.5" r="12"/>
+      </g>
+      <circle r="4" fill="@INK@"/>
+    </g>
+  </g>
+  <rect x=".6" y=".6" width="998.8" height="324.8" rx="19" stroke="@GRID@" fill="none" stroke-width="1.2"/>
+</svg>

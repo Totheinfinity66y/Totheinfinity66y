@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="郭佳熹 · 上海交通大学。循环神经网络与工作记忆、计算生物学、机器学习实验和日常工具。">
+<title>郭佳熹 · Jiaxi Guo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23086b59'/%3E%3Cg fill='%23fcfcf9'%3E%3Ccircle cx='20' cy='7' r='4' fill='%23f29b71'/%3E%3Ccircle cx='31' cy='14' r='3'/%3E%3Ccircle cx='31' cy='26' r='3'/%3E%3Ccircle cx='20' cy='33' r='3'/%3E%3Ccircle cx='9' cy='26' r='3'/%3E%3Ccircle cx='9' cy='14' r='3'/%3E%3C/g%3E%3C/svg%3E">
+<style>@CSS@</style>
+</head>
+<body>
+@PREVIEW@
+<div id="site" @HIDE@>
+<header class="wrap">
+  <a class="wordmark" href="#home">Jiaxi Guo</a>
+  <nav>
+    <a href="#research"><span lang="zh-CN">研究与实践</span><span lang="en">Research</span></a>
+    <a href="#paper"><span lang="zh-CN">论文</span><span lang="en">Paper</span></a>
+    <a href="#tools"><span lang="zh-CN">工具箱</span><span lang="en">Tools</span></a>
+  </nav>
+  <div class="opts"><button id="lang" aria-label="Switch to English">EN</button><button class="tone">深色</button></div>
+</header>
+<main class="wrap">
+  <section id="home">
+    <div class="intro">
+      <div class="kicker">SHANGHAI JIAO TONG UNIVERSITY</div>
+      <h1><span lang="zh-CN">郭佳熹</span><span lang="en">Jiaxi Guo</span></h1>
+      <div class="affil"><span lang="zh-CN">上海交通大学 · <span class="degree">生物科学（强基计划）</span><wbr>与<span class="degree">人工智能双学位</span></span><span lang="en">Biosciences &amp; Artificial Intelligence</span></div>
+      <p lang="zh-CN">六盏灯，依次亮起四盏。有人记下四个位置，我更喜欢记成一句话。</p>
+      <p lang="en">Four of six lights flash in sequence. I find it easier to remember a short rule than four separate positions.</p>
+      <blockquote lang="zh-CN">从最上面出发，顺时针走一格、两格，再走一格。</blockquote>
+      <blockquote lang="en">Start at the top. Go clockwise one step, then two, then one.</blockquote>
+      <p lang="zh-CN">我在谢洋老师组里训练循环神经网络，研究一串位置怎样被记成规则，又怎样在等待之后逐个还原。课余我也写一些自己上课和做实验时用得上的工具。</p>
+      <p lang="en">In Yang Xie’s lab, I train recurrent neural networks to compress a sequence into a rule and reconstruct it after a delay. I also build tools for my coursework and experiments.</p>
+      <div class="refs"><a href="#memory"><span lang="zh-CN">读出实验</span><span lang="en">Readout experiment</span></a><a href="@GH@" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#tools"><span lang="zh-CN">下载工具</span><span lang="en">Get tools</span></a></div>
+    </div>
+    <figure id="demo">
+      <figcaption><span lang="zh-CN">工作记忆任务示意</span><span lang="en">Working memory task</span></figcaption>
+      <div id="dial" role="group" aria-label="六盏灯">
+        <svg viewBox="-165 -165 330 330" aria-hidden="true" focusable="false">
+        <defs><pattern id="hatching" width="5.5" height="5.5" patternUnits="userSpaceOnUse" patternTransform="rotate(35)"><path d="M0 0V6" stroke="currentColor" opacity=".38"/></pattern></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1" opacity=".42">
+         <circle r="154"/><circle r="115"/><circle r="68" stroke-dasharray="2 5"/><path d="M-160 0H160M0-160V160"/><path id="ticks"/>
+        </g>
+        <path d="M-154 0A154 154 0 0 1 0-154V-115A115 115 0 0 0-115 0Z" fill="url(#hatching)"/>
+        <g id="wash">
+          <path d="M0-154A154 154 0 0 1 133.37-77L99.59-57.5A115 115 0 0 0 0-115Z" fill="var(--gold)"/>
+          <path d="M99.59-57.5A115 115 0 0 1 0 115Z" fill="var(--mint)"/>
+          <path d="M0 115A115 115 0 0 1-99.59 57.5L0 0Z" fill="var(--gold)"/>
+        </g>
+        <polyline id="trail" points="0,-115 99.59,-57.5 0,115 -99.59,57.5" fill="none" stroke="var(--pine)" stroke-width="4" stroke-linejoin="round"/>
+        <circle r="3" fill="currentColor"/>
+        </svg>
+        <div id="lights"></div>
+      </div>
+      <div id="status" role="status" aria-live="polite"></div>
+      <div class="actions"><button id="play" type="button"></button><button id="again" type="button"></button></div>
+    </figure>
+  </section>
+  <section id="research" class="section">
+    <h2><span lang="zh-CN">研究与实践</span><span lang="en">Research &amp; projects</span></h2>
+    @RESEARCH@
+    <div class="refs extra">@OTHER@</div>
+  </section>
+  <section class="section" id="paper">
+    <h2><span lang="zh-CN">论文</span><span lang="en">Publication</span></h2>
+    @PAPER@
+  </section>
+  <section class="section" id="tools">
+    <h2><span lang="zh-CN">工具箱</span><span lang="en">Toolbox</span></h2>
+    @TOOLS@
+  </section>
+</main>
+<footer class="wrap"><span>Jiaxi Guo</span><a href="@GH@" target="_blank" rel="noopener noreferrer">GitHub</a><a href="#home"><span lang="zh-CN">回到顶部</span><span lang="en">Back to top</span></a></footer>
+</div>
+<script>@JS@</script>
+</body>
+</html>
